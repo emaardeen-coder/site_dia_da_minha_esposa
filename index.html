@@ -1,1388 +1,838 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para Minha Princesa ❤️</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
-        
-        :root {
-            --primary-black: #0a0a0a;
-            --secondary-black: #1a1a1a;
-            --card-black: #111111;
-            --accent-red: #ff0040;
-            --deep-red: #cc0033;
-            --dark-red: #990026;
-            --neon-red: #ff1744;
-            --gold: #ffd700;
-            --silver: #c0c0c0;
-            --white: #ffffff;
-            --glass-bg: rgba(17, 17, 17, 0.8);
-            --glass-border: rgba(255, 0, 64, 0.3);
-            
-            /* Variável para o nome - MUDE AQUI! */
-            --girlfriend-name: "Camila"; /* ← COLOQUE O NOME AQUI */
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, var(--primary-black) 0%, var(--secondary-black) 50%, #2a0a0a 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-            cursor: none;
-        }
-
-        /* Cursor personalizado dark */
-        .custom-cursor {
-            position: fixed;
-            width: 20px;
-            height: 20px;
-            background: radial-gradient(circle, var(--accent-red), var(--deep-red));
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-            transition: transform 0.1s ease;
-            box-shadow: 0 0 20px var(--accent-red);
-            border: 2px solid var(--neon-red);
-        }
-
-        .cursor-trail {
-            position: fixed;
-            width: 6px;
-            height: 6px;
-            background: rgba(255, 0, 64, 0.6);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9998;
-        }
-
-        /* Partículas vermelhas */
-        .particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .particle {
-            position: absolute;
-            width: 3px;
-            height: 3px;
-            background: radial-gradient(circle, var(--accent-red), transparent);
-            border-radius: 50%;
-            animation: float-particle 8s linear infinite;
-        }
-
-        @keyframes float-particle {
-            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
-        }
-
-        /* Efeito de ondas dark */
-        .wave-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(255, 0, 64, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(204, 0, 51, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 40% 80%, rgba(153, 0, 38, 0.1) 0%, transparent 50%);
-            animation: wave-move 10s ease-in-out infinite;
-            z-index: 2;
-        }
-
-        @keyframes wave-move {
-            0%, 100% { transform: scale(1) rotate(0deg); }
-            50% { transform: scale(1.2) rotate(3deg); }
-        }
-
-        /* Container principal */
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 20px;
-            position: relative;
-            z-index: 10;
-        }
-
-        /* Header dark theme */
-        .header {
-            text-align: center;
-            margin-bottom: 60px;
-            position: relative;
-            animation: slideDown 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 200px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-red), var(--gold), var(--accent-red));
-            border-radius: 2px;
-            animation: glow-line 3s ease-in-out infinite alternate;
-        }
-
-        @keyframes glow-line {
-            0% { box-shadow: 0 0 5px var(--accent-red); }
-            100% { box-shadow: 0 0 25px var(--accent-red), 0 0 35px var(--neon-red); }
-        }
-
-        .header h1 {
-            font-size: 4.5rem;
-            font-weight: 800;
-            background: linear-gradient(45deg, var(--accent-red), var(--gold), var(--neon-red), var(--silver));
-            background-size: 400% 400%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradient-shift 4s ease infinite, text-glow 2s ease-in-out infinite alternate;
-            margin-bottom: 20px;
-            position: relative;
-        }
-
-        @keyframes gradient-shift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        @keyframes text-glow {
-            0% { filter: drop-shadow(0 0 10px var(--accent-red)); }
-            100% { filter: drop-shadow(0 0 25px var(--accent-red)) drop-shadow(0 0 35px var(--neon-red)); }
-        }
-
-        .header p {
-            font-size: 1.4rem;
-            color: var(--silver);
-            font-weight: 300;
-            letter-spacing: 1px;
-            animation: pulse-text 3s ease-in-out infinite;
-        }
-
-        @keyframes pulse-text {
-            0%, 100% { opacity: 0.7; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.05); }
-        }
-
-        /* Nome da namorada */
-        .girlfriend-name::before {
-            content: var(--girlfriend-name);
-        }
-
-        /* Card principal dark theme melhorado */
-        .love-card {
-            background: linear-gradient(135deg, 
-                rgba(17, 17, 17, 0.95) 0%, 
-                rgba(26, 26, 26, 0.9) 50%, 
-                rgba(17, 17, 17, 0.95) 100%);
-            backdrop-filter: blur(30px);
-            border-radius: 25px;
-            padding: 50px 40px;
-            margin: 40px 0;
-            box-shadow: 
-                0 20px 60px rgba(0, 0, 0, 0.8),
-                inset 0 1px 0 rgba(255, 0, 64, 0.3),
-                0 0 40px rgba(255, 0, 64, 0.15),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 0, 64, 0.4);
-            animation: card-float 8s ease-in-out infinite;
-            text-align: center;
-            position: relative;
-            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-
-        .love-card:hover {
-            transform: translateY(-5px) scale(1.01);
-            box-shadow: 
-                0 30px 80px rgba(0, 0, 0, 0.9),
-                inset 0 1px 0 rgba(255, 0, 64, 0.4),
-                0 0 60px rgba(255, 0, 64, 0.25),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 0, 64, 0.6);
-        }
-
-        @keyframes card-float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
-
-        .love-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, 
-                rgba(255, 0, 64, 0.1) 0%, 
-                transparent 30%, 
-                transparent 70%, 
-                rgba(255, 0, 64, 0.1) 100%);
-            border-radius: 25px;
-            z-index: -1;
-            animation: subtle-glow 6s ease-in-out infinite alternate;
-        }
-
-        @keyframes subtle-glow {
-            0% { opacity: 0.3; }
-            100% { opacity: 0.6; }
-        }
-
-        .love-card h2 {
-            font-size: 3.2rem;
-            font-weight: 700;
-            background: linear-gradient(45deg, var(--white), var(--silver), var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 40px;
-            animation: title-shine 2s ease-in-out infinite;
-        }
-
-        @keyframes title-shine {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.3); }
-        }
-
-        .love-message {
-            font-size: 1.4rem;
-            line-height: 1.8;
-            color: var(--silver);
-            margin-bottom: 50px;
-            font-weight: 300;
-            letter-spacing: 0.5px;
-            animation: message-glow 4s ease-in-out infinite alternate;
-        }
-
-        @keyframes message-glow {
-            0% { text-shadow: 0 0 10px rgba(192, 192, 192, 0.3); }
-            100% { text-shadow: 0 0 20px rgba(192, 192, 192, 0.6), 0 0 30px rgba(255, 0, 64, 0.2); }
-        }
-
-        /* Botão dark theme */
-        .surprise-btn {
-            background: linear-gradient(45deg, var(--accent-red), var(--deep-red));
-            color: var(--white);
-            border: none;
-            padding: 25px 50px;
-            font-size: 1.4rem;
-            font-weight: 600;
-            border-radius: 60px;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            margin: 40px 0;
-            box-shadow: 
-                0 15px 35px rgba(255, 0, 64, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            animation: btn-pulse 3s ease-in-out infinite;
-            border: 2px solid var(--neon-red);
-        }
-
-        .surprise-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
-            transition: left 0.5s;
-        }
-
-        .surprise-btn:hover::before {
-            left: 100%;
-        }
-
-        .surprise-btn:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 
-                0 25px 50px rgba(255, 0, 64, 0.6),
-                0 0 30px var(--gold);
-        }
-
-        @keyframes btn-pulse {
-            0%, 100% { box-shadow: 0 15px 35px rgba(255, 0, 64, 0.4); }
-            50% { box-shadow: 0 15px 35px rgba(255, 0, 64, 0.6), 0 0 20px var(--gold); }
-        }
-
-        /* Galeria de fotos - 3 por linha mobile-first */
-        .photo-gallery {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            margin: 60px 0;
-            perspective: 1000px;
-        }
-
-        .photo-frame {
-            aspect-ratio: 1;
-            background: linear-gradient(135deg, 
-                var(--card-black) 0%, 
-                var(--secondary-black) 50%, 
-                var(--card-black) 100%);
-            border-radius: 20px;
-            padding: 8px;
-            box-shadow: 
-                0 15px 35px rgba(0, 0, 0, 0.8),
-                inset 0 1px 0 rgba(255, 0, 64, 0.3),
-                0 0 25px rgba(255, 0, 64, 0.1);
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-            animation: frame-float 5s ease-in-out infinite;
-            border: 1px solid rgba(255, 0, 64, 0.4);
-        }
-
-        .photo-frame:nth-child(1) { animation-delay: 0s; }
-        .photo-frame:nth-child(2) { animation-delay: 0.3s; }
-        .photo-frame:nth-child(3) { animation-delay: 0.6s; }
-        .photo-frame:nth-child(4) { animation-delay: 0.9s; }
-        .photo-frame:nth-child(5) { animation-delay: 1.2s; }
-        .photo-frame:nth-child(6) { animation-delay: 1.5s; }
-
-        @keyframes frame-float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
-
-        .photo-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 15px;
-            transition: all 0.4s ease;
-            filter: brightness(0.95) contrast(1.15) saturate(1.1);
-        }
-
-        .photo-frame::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, 
-                rgba(255, 0, 64, 0.2) 0%, 
-                transparent 50%, 
-                rgba(255, 0, 64, 0.2) 100%);
-            border-radius: 20px;
-            opacity: 0;
-            transition: all 0.4s ease;
-            z-index: 1;
-        }
-
-        .photo-frame:hover::before {
-            opacity: 1;
-            animation: photo-shine 1s ease-in-out;
-        }
-
-        @keyframes photo-shine {
-            0% { transform: translateX(-100%) skew(-15deg); }
-            100% { transform: translateX(100%) skew(-15deg); }
-        }
-
-        .photo-frame:hover {
-            transform: translateY(-10px) scale(1.05);
-            box-shadow: 
-                0 25px 50px rgba(0, 0, 0, 0.9),
-                0 0 40px rgba(255, 0, 64, 0.4),
-                inset 0 1px 0 rgba(255, 0, 64, 0.5);
-            border-color: rgba(255, 0, 64, 0.8);
-        }
-
-        .photo-frame:hover img {
-            filter: brightness(1.1) contrast(1.25) saturate(1.2);
-            transform: scale(1.02);
-        }
-
-        /* Texto de fallback melhorado */
-        .photo-frame[data-fallback] {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            color: var(--accent-red);
-            text-align: center;
-            background: linear-gradient(135deg, 
-                rgba(17, 17, 17, 0.9) 0%, 
-                rgba(26, 26, 26, 0.95) 50%, 
-                rgba(17, 17, 17, 0.9) 100%);
-        }
-
-        .photo-frame[data-fallback] small {
-            font-size: 0.7rem;
-            color: var(--silver);
-            margin-top: 8px;
-            opacity: 0.8;
-        }
-
-        /* Mensagem especial dark theme */
-        .special-message {
-            background: var(--glass-bg);
-            backdrop-filter: blur(25px);
-            border-radius: 25px;
-            padding: 50px;
-            margin: 60px 0;
-            border: 2px solid var(--glass-border);
-            opacity: 0;
-            transform: translateY(50px) scale(0.9);
-            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .special-message::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, 
-                transparent, 
-                rgba(255, 0, 64, 0.1), 
-                rgba(255, 215, 0, 0.1), 
-                transparent);
-            animation: message-wave 4s ease-in-out infinite;
-        }
-
-        @keyframes message-wave {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
-
-        .special-message.show {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            box-shadow: 
-                0 25px 50px rgba(0, 0, 0, 0.7),
-                0 0 40px rgba(255, 0, 64, 0.2);
-        }
-
-        .special-message h3 {
-            background: linear-gradient(45deg, var(--accent-red), var(--gold), var(--neon-red));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 30px;
-            text-align: center;
-            animation: special-glow 2s ease-in-out infinite alternate;
-        }
-
-        @keyframes special-glow {
-            0% { filter: brightness(1); }
-            100% { filter: brightness(1.3) drop-shadow(0 0 10px var(--accent-red)); }
-        }
-
-        .special-message p {
-            color: var(--silver);
-            font-size: 1.3rem;
-            line-height: 1.8;
-            text-align: center;
-            font-weight: 300;
-        }
-
-        /* Footer dark theme */
-        .footer {
-            text-align: center;
-            padding: 60px 0;
-            color: var(--silver);
-            font-size: 1.3rem;
-            position: relative;
-        }
-
-        .footer::before {
-            content: '';
-            position: absolute;
-            top: -30px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 300px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--accent-red), var(--gold), var(--accent-red));
-            border-radius: 1px;
-            animation: footer-line 3s ease-in-out infinite alternate;
-        }
-
-        @keyframes footer-line {
-            0% { width: 100px; opacity: 0.5; }
-            100% { width: 300px; opacity: 1; }
-        }
-
-        .heart-beat {
-            color: var(--accent-red);
-            animation: mega-heartbeat 1s ease-in-out infinite;
-            font-size: 2rem;
-            display: inline-block;
-            filter: drop-shadow(0 0 10px var(--accent-red));
-        }
-
-        @keyframes mega-heartbeat {
-            0%, 100% { transform: scale(1); }
-            25% { transform: scale(1.3) rotate(5deg); }
-            50% { transform: scale(1.1) rotate(-5deg); }
-            75% { transform: scale(1.2) rotate(3deg); }
-        }
-
-        /* Efeitos de explosão dark */
-        .heart-explosion {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            font-size: 2rem;
-            animation: heart-explode 2s ease-out forwards;
-        }
-
-        @keyframes heart-explode {
-            0% { 
-                transform: scale(0) rotate(0deg); 
-                opacity: 1; 
-            }
-            50% { 
-                transform: scale(1.5) rotate(180deg); 
-                opacity: 1; 
-            }
-            100% { 
-                transform: scale(0.5) rotate(360deg); 
-                opacity: 0; 
-            }
-        }
-
-        /* Loading dark theme */
-        .loading-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--primary-black), var(--secondary-black));
-            z-index: 10000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: fadeOut 2s ease-in-out 3s forwards;
-        }
-
-        .loading-heart {
-            font-size: 4rem;
-            animation: loading-pulse 1s ease-in-out infinite;
-            color: var(--accent-red);
-            filter: drop-shadow(0 0 20px var(--accent-red));
-        }
-
-        @keyframes loading-pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.5) rotate(45deg); }
-        }
-
-        @keyframes fadeOut {
-            to { opacity: 0; visibility: hidden; }
-        }
-
-        /* Responsivo melhorado - Mobile First */
-        @media (max-width: 480px) {
-            .header h1 { 
-                font-size: 2.8rem; 
-                margin-bottom: 15px;
-            }
-            .header p { 
-                font-size: 1.1rem; 
-            }
-            .love-card { 
-                padding: 30px 20px; 
-                margin: 30px 0;
-                border-radius: 20px;
-            }
-            .love-card h2 { 
-                font-size: 2.2rem; 
-                margin-bottom: 25px;
-            }
-            .love-message { 
-                font-size: 1.1rem; 
-                margin-bottom: 30px;
-            }
-            .surprise-btn {
-                padding: 18px 35px;
-                font-size: 1.2rem;
-            }
-            .photo-gallery { 
-                grid-template-columns: repeat(3, 1fr);
-                gap: 10px; 
-                margin: 40px 0;
-            }
-            .photo-frame {
-                border-radius: 15px;
-                padding: 6px;
-            }
-            .photo-frame img {
-                border-radius: 10px;
-            }
-            .photo-frame[data-fallback] {
-                font-size: 1.5rem;
-            }
-            .photo-frame[data-fallback] small {
-                font-size: 0.6rem;
-                margin-top: 5px;
-            }
-            .special-message {
-                padding: 30px 20px;
-                border-radius: 20px;
-            }
-            .special-message h3 {
-                font-size: 2rem;
-            }
-            .special-message p {
-                font-size: 1.1rem;
-            }
-        }
-
-        @media (min-width: 481px) and (max-width: 768px) {
-            .header h1 { 
-                font-size: 3.5rem; 
-            }
-            .love-card { 
-                padding: 50px 35px; 
-            }
-            .love-card h2 { 
-                font-size: 2.8rem; 
-            }
-            .photo-gallery { 
-                grid-template-columns: repeat(3, 1fr);
-                gap: 20px; 
-            }
-        }
-
-        @media (min-width: 769px) and (max-width: 1024px) {
-            .photo-gallery { 
-                grid-template-columns: repeat(3, 1fr);
-                gap: 25px; 
-            }
-        }
-
-        @media (min-width: 1025px) {
-            .photo-gallery { 
-                grid-template-columns: repeat(3, 1fr);
-                gap: 30px; 
-                max-width: 900px;
-                margin-left: auto;
-                margin-right: auto;
-            }
-        }
-
-        /* Animações de entrada */
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Camila</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================
+   COMO PERSONALIZAR ESTE SITE
+   ---------------------------------------------------------
+   1) Procure por [EDITE] nos comentários do HTML — são os
+      textos pensados para você reescrever com suas palavras.
+   2) Fotos: coloque os arquivos foto1.jpg até foto8.jpg na
+      mesma pasta deste HTML. Se um arquivo não existir, um
+      quadro elegante aparece no lugar, sem quebrar o layout.
+   3) Datas e legendas da linha do tempo: procure a seção
+      "LINHA DO TEMPO" no HTML.
+   ========================================================= */
+
+:root{
+  --vinho: #4a1526;
+  --vinho-escuro: #2b0d18;
+  --rosa-queimado: #c98a86;
+  --rosa-suave: #e7c3bd;
+  --creme: #f4ece3;
+  --creme-suave: #faf6f0;
+  --preto: #1a1113;
+  --dourado-fosco: #b48a6a;
+
+  --serif: 'Cormorant Garamond', serif;
+  --sans: 'Jost', sans-serif;
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+
+body{
+  margin:0;
+  background: var(--creme);
+  color: var(--preto);
+  font-family: var(--sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+a, button{ font-family: inherit; }
+:focus-visible{ outline: 2px solid var(--dourado-fosco); outline-offset: 3px; }
+
+.wrap{
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- partículas / corações discretos ---------- */
+.particles{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.particles span{
+  position: absolute;
+  bottom: -40px;
+  font-size: 14px;
+  color: var(--rosa-queimado);
+  opacity: .35;
+  animation: float-up linear infinite;
+}
+@keyframes float-up{
+  0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10%{ opacity: .35; }
+  90%{ opacity: .25; }
+  100%{ transform: translateY(-110vh) translateX(20px) rotate(20deg); opacity: 0; }
+}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+}
+.reveal.visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+section{
+  position: relative;
+  z-index: 1;
+  padding: 120px 0;
+}
+
+h1, h2, h3{
+  font-family: var(--serif);
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: .01em;
+}
+
+p{
+  line-height: 1.85;
+  font-size: 1.05rem;
+  color: #382026;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 28px;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,138,134,.35), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 15% 100%, rgba(74,21,38,.20), transparent 60%),
+    linear-gradient(180deg, var(--creme-suave), var(--creme) 70%);
+}
+.hero-mark{
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--vinho);
+  opacity: .8;
+  margin-bottom: 28px;
+  letter-spacing: .04em;
+}
+.hero h1{
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.28;
+  max-width: 15ch;
+  color: var(--vinho-escuro);
+  font-style: italic;
+}
+.hero-sub{
+  max-width: 46ch;
+  margin: 34px auto 0;
+  font-size: 1.02rem;
+  color: #5c3a41;
+}
+.btn{
+  margin-top: 44px;
+  border: none;
+  cursor: pointer;
+  background: var(--vinho);
+  color: var(--creme-suave);
+  padding: 17px 34px;
+  border-radius: 999px;
+  font-size: .98rem;
+  letter-spacing: .02em;
+  box-shadow: 0 14px 30px -14px rgba(74,21,38,.55);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), background .5s var(--ease);
+}
+.btn:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 20px 36px -14px rgba(74,21,38,.6);
+  background: var(--vinho-escuro);
+}
+.btn.ghost{
+  background: transparent;
+  color: var(--creme-suave);
+  border: 1px solid rgba(244,236,227,.5);
+  box-shadow: none;
+}
+.btn.ghost:hover{
+  background: rgba(244,236,227,.08);
+  border-color: rgba(244,236,227,.8);
+}
+.scroll-hint{
+  margin-top: 70px;
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(var(--vinho), transparent);
+  opacity: .5;
+}
+
+/* ---------- eyebrow / kicker de seção ---------- */
+.kicker{
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--rosa-queimado);
+  font-size: 1.05rem;
+  margin: 0 0 10px;
+}
+
+.section-title{
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  color: var(--vinho-escuro);
+  margin-bottom: 30px;
+  max-width: 18ch;
+}
+
+/* ---------- Seção: o que eu gostaria de te dizer ---------- */
+.letter{
+  background: var(--creme-suave);
+}
+.letter .wrap{ max-width: 640px; }
+.letter p{
+  font-size: 1.12rem;
+  margin: 0 0 22px;
+  color: #3a2128;
+}
+.letter p:first-of-type::first-letter{
+  font-family: var(--serif);
+  font-size: 3.4rem;
+  float: left;
+  line-height: .8;
+  padding: 6px 10px 0 0;
+  color: var(--vinho);
+}
+.signature{
+  margin-top: 38px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--vinho);
+}
+
+/* ---------- Seção: reconheço meus erros ---------- */
+.honesty{
+  background: var(--vinho-escuro);
+  color: var(--creme);
+}
+.honesty .kicker{ color: var(--rosa-suave); }
+.honesty .section-title{ color: var(--creme-suave); }
+.honesty p.lead{
+  color: rgba(244,236,227,.75);
+  max-width: 52ch;
+  margin-bottom: 50px;
+}
+.cards{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.card{
+  background: rgba(244,236,227,.05);
+  border: 1px solid rgba(244,236,227,.15);
+  border-radius: 4px;
+  padding: 30px 26px;
+}
+.card h3{
+  font-size: 1.25rem;
+  color: var(--rosa-suave);
+  margin-bottom: 14px;
+}
+.card p{
+  color: rgba(244,236,227,.8);
+  font-size: .97rem;
+  margin: 0;
+}
+
+/* ---------- Seção: galeria ---------- */
+.gallery{ background: var(--creme); }
+.gallery-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 10px;
+}
+.photo{
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: 3px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--rosa-suave), var(--creme-suave));
+}
+.photo img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo .placeholder-label{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--vinho);
+  opacity: .55;
+  font-size: .95rem;
+}
+.photo figcaption{
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 14px 12px 12px;
+  font-size: .82rem;
+  color: var(--creme-suave);
+  background: linear-gradient(0deg, rgba(26,17,19,.78), transparent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+.photo:hover figcaption, .photo:focus-within figcaption{
+  opacity: 1;
+  transform: translateY(0);
+}
+figure{ margin: 0; }
+
+/* ---------- Seção: linha do tempo ---------- */
+.timeline-section{ background: var(--creme-suave); }
+.timeline{
+  position: relative;
+  margin-top: 50px;
+}
+.timeline::before{
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(var(--rosa-queimado), var(--vinho), var(--rosa-queimado));
+  transform: translateX(-50%);
+  opacity: .5;
+}
+.t-item{
+  position: relative;
+  width: 50%;
+  padding: 0 44px 64px;
+}
+.t-item:nth-child(odd){
+  left: 0;
+  text-align: right;
+}
+.t-item:nth-child(even){
+  left: 50%;
+  text-align: left;
+}
+.t-item::after{
+  content: '';
+  position: absolute;
+  top: 4px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--vinho);
+  box-shadow: 0 0 0 4px var(--creme-suave), 0 0 0 5px rgba(74,21,38,.3);
+}
+.t-item:nth-child(odd)::after{ right: -5px; }
+.t-item:nth-child(even)::after{ left: -5px; }
+.t-date{
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--rosa-queimado);
+  font-size: .95rem;
+  margin-bottom: 6px;
+}
+.t-item h3{
+  font-size: 1.15rem;
+  color: var(--vinho-escuro);
+  margin-bottom: 8px;
+}
+.t-item p{ font-size: .95rem; margin: 0; }
+
+/* ---------- Seção: o que eu quero daqui para frente ---------- */
+.future{ background: var(--creme); text-align: center; }
+.future .wrap{ max-width: 620px; }
+.future .section-title{ margin: 0 auto 20px; }
+.future .lead{
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--vinho);
+  max-width: 22ch;
+  margin: 0 auto 50px;
+  line-height: 1.5;
+}
+.points{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  text-align: left;
+}
+.point{
+  border-top: 1px solid rgba(74,21,38,.2);
+  padding-top: 16px;
+}
+.point h3{
+  font-size: 1.05rem;
+  color: var(--vinho-escuro);
+  margin-bottom: 8px;
+}
+.point p{ font-size: .92rem; margin: 0; color: #5c3a41; }
+
+/* ---------- Seção final ---------- */
+.finale{
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 28px;
+  background-image:
+    linear-gradient(180deg, rgba(26,17,19,.88), rgba(43,13,24,.92)),
+    url('foto-final.jpg');
+  background-size: cover;
+  background-position: center;
+  color: var(--creme-suave);
+  overflow: hidden;
+}
+.finale-inner{ max-width: 560px; position: relative; z-index: 2; }
+.finale h2{
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  font-style: italic;
+  line-height: 1.35;
+}
+.finale .sub{
+  margin: 22px auto 0;
+  color: rgba(244,236,227,.75);
+  font-size: 1.02rem;
+}
+.finale-actions{
+  margin-top: 48px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.response{
+  margin-top: 40px;
+  min-height: 30px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--rosa-suave);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+.response.show{ opacity: 1; transform: translateY(0); }
+
+.hearts-burst{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.hearts-burst span{
+  position: absolute;
+  bottom: 10%;
+  font-size: 20px;
+  opacity: 0;
+  animation: burst-up 2.6s var(--ease) forwards;
+}
+@keyframes burst-up{
+  0%{ opacity: 0; transform: translateY(0) scale(.5); }
+  15%{ opacity: 1; }
+  100%{ opacity: 0; transform: translateY(-320px) scale(1.1); }
+}
+
+footer{
+  text-align: center;
+  padding: 34px 20px;
+  background: var(--vinho-escuro);
+  color: rgba(244,236,227,.4);
+  font-size: .82rem;
+}
+
+/* ---------- player de música ---------- */
+.music-toggle{
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(74,21,38,.2);
+  background: var(--creme-suave);
+  color: var(--vinho);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px -12px rgba(26,17,19,.35);
+  transition: transform .4s var(--ease), background .4s var(--ease);
+}
+.music-toggle:hover{ transform: translateY(-2px); }
+.music-toggle.playing #musicIcon{ animation: note-pulse 1.6s ease-in-out infinite; }
+@keyframes note-pulse{
+  0%, 100%{ transform: scale(1); }
+  50%{ transform: scale(1.15); }
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width: 720px){
+  section{ padding: 90px 0; }
+  .cards{ grid-template-columns: 1fr; }
+  .gallery-grid{ grid-template-columns: repeat(2, 1fr); }
+  .points{ grid-template-columns: 1fr; text-align: center; }
+  .point{ border-top: none; border-left: 2px solid rgba(74,21,38,.2); padding: 4px 0 4px 16px; text-align: left; }
+
+  .timeline::before{ left: 14px; }
+  .t-item{ width: 100%; left: 0 !important; text-align: left !important; padding: 0 0 48px 40px; }
+  .t-item::after{ left: 9px !important; right: auto !important; }
+
+  .finale-actions{ flex-direction: column; align-items: stretch; }
+  .finale-actions .btn{ width: 100%; }
+}
+
+@media (max-width: 480px){
+  .gallery-grid{ grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}
+</style>
 </head>
 <body>
-    <!-- Overlay de loading -->
-    <div class="loading-overlay">
-        <div class="loading-heart">❤️</div>
+
+<div class="particles" id="particles" aria-hidden="true"></div>
+
+<!-- ============================================================
+     MÚSICA DE FUNDO
+     Coloque o arquivo "alianca-tribalistas.mp3" na mesma pasta
+     deste HTML (um MP3 que você já possua legalmente). O player
+     começa a tocar quando ela clicar no botão do hero, e pode ser
+     pausado a qualquer momento no botão flutuante no canto.
+     ============================================================ -->
+<audio id="bgMusic" loop preload="none">
+  <source src="alianca-tribalistas.mp3" type="audio/mpeg">
+</audio>
+<button id="musicToggle" class="music-toggle" aria-label="Tocar ou pausar a música" title="Aliança — Tribalistas">
+  <span id="musicIcon">♪</span>
+</button>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <p class="hero-mark">Para Camila</p>
+  <h1>Camila, eu não criei isso para mudar o passado. Criei para falar sobre o que ainda sinto.</h1>
+  <p class="hero-sub">Talvez algumas palavras sejam difíceis de dizer pessoalmente. Então decidi transformar meus sentimentos em algumas páginas.</p>
+  <button class="btn" id="startBtn">Quero te contar uma coisa ❤️</button>
+  <div class="scroll-hint"></div>
+</section>
+
+<!-- ============================================================
+     O QUE EU GOSTARIA DE TE DIZER
+     [EDITE] — reescreva com suas próprias palavras. O texto abaixo
+     é só um ponto de partida emocional.
+     ============================================================ -->
+<section class="letter" id="letter">
+  <div class="wrap reveal">
+    <p class="kicker">Primeiro</p>
+    <h2 class="section-title">O que eu gostaria de te dizer</h2>
+    <p>Camila, eu sei que nem tudo entre nós foi perfeito. Eu também sei que errei, e que algumas atitudes minhas machucaram você. Hoje consigo enxergar coisas que talvez naquela época eu não enxergasse — não porque o tempo apaga o que aconteceu, mas porque me deu espaço para olhar com mais calma.</p>
+    <p>Meu Amor,eu sinto saudade dos nossos dias juntos, brincadeiras, aquelas resenhas que faziamos um para o outro, noite de filmes, quando eu saia do trabalho e vc me chamava so para eu almoçar junto contigo, nossas noites na rede, nossas saidas para ver algo ou so mesmo para sair juntos, e tudo isso tento fazer sozinho e acabo lembrando de você, esse nossos 7 meses eu aprendi muita coisa, e você foi a pessoa mais importante que apareceu na minha vida, e não quero e nunca deixaria você ir embora desta maneira.</p>
+    <p>Mas meu Amor, não estou te obrigando a nada, só que eu realmente TE AMO e quero muito fazer isso dar Certo.</p>
+    <p class="signature">Com carinho, Marden.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     EU RECONHEÇO MEUS ERROS
+     [EDITE] — o texto de cada card. Mantenha o foco em você,
+     sem apontar falhas dela.
+     ============================================================ -->
+<section class="honesty" id="honesty">
+  <div class="wrap reveal">
+    <p class="kicker">Com honestidade</p>
+    <h2 class="section-title">Eu reconheço meus erros</h2>
+    <p class="lead">Reconciliação não significa fingir que nada aconteceu. Significa olhar de frente para o que foi difícil — e assumir minha parte nisso.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>O que eu fiz</h3>
+        <p>Invadi sua privacidade varias vezes sem você permitir, apaguei coisas importantes para você e menti.</p>
+      </div>
+      <div class="card">
+        <h3>O que eu aprendi</h3>
+        <p>Eu aprendi que não consigo fazer você apaguar seu passado você teve ele e isso não era da minha conta, muito menos tentar fazer alguma coisa que você não quisesse. Aprendi que uma mentirinha boba pode acabar com tudo e sem confiança um no outro o relacionamneto não anda para entre e quebra mais rapido do que contruir</p>
+      </div>
+      <div class="card">
+        <h3>O que eu quero fazer diferente</h3>
+        <p>Quero amar você, escutar, respeitar, confiar, ir com mais calma e construir o amor verdadeiro, calmo, leve e duradoro. </p>
+      </div>
     </div>
+  </div>
+</section>
 
-    <!-- Cursor personalizado -->
-    <div class="custom-cursor"></div>
+<!-- ============================================================
+     NOSSAS LEMBRANÇAS
+     Coloque os arquivos foto1.jpg ... foto8.jpg na mesma pasta.
+     Se o arquivo não existir, aparece um quadro elegante no lugar.
+     Edite as legendas em cada <figcaption>.
+     ============================================================ -->
+<section class="gallery" id="gallery">
+  <div class="wrap reveal">
+    <p class="kicker">Em imagens</p>
+    <h2 class="section-title">Nossas lembranças</h2>
+    <div class="gallery-grid">
 
-    <!-- Partículas de fundo -->
-    <div class="particles"></div>
-    
-    <!-- Efeito de ondas -->
-    <div class="wave-bg"></div>
+      <figure class="photo">
+        <img src="img/IMG-20260403-WA0044.jpg" alt="Lembrança 1" onerror="this.remove()">
+        <div class="placeholder-label"></div>
+        <figcaption>Um daqueles dias que eu gostaria de viver novamente.</figcaption>
+      </figure>
 
-    <div class="container">
-        <header class="header">
-            <h1>Para Minha <span class="girlfriend-name"></span></h1>
-            <p>Um presente simples para mãe dos meus filhos ❤️</p>
-        </header>
+      <figure class="photo">
+        <img src="img/IMG_1160.jpg" alt="Lembrança 2" onerror="this.remove()">
+        <div class="placeholder-label"></div>
+        <figcaption>Uma lembrança que ainda me faz sorrir.</figcaption>
+      </figure>
 
-        <main class="love-card">
-            <h2>Minha Mãe favorita 💕</h2>
-            <div class="love-message">
-                <p><span class="girlfriend-name"></span>, você é a razão do meu despertar feliz e o último pensamento antes de dormir. Desde que você chegou na minha vida, cada dia se tornou mais colorido, mais doce, mais completo.</p>
-                <br>
-                <p>Você é minha melodia favorita, meu porto seguro, minha inspiração diária. Com você descobri que o amor verdadeiro não é apenas um sentimento, é um lar, é paz, é a certeza de que encontrei minha pessoa para sempre! ❤️</p>
-            </div>
+      <figure class="photo">
+        <img src="img/IMG_1180.jpg" alt="Lembrança 3" onerror="this.remove()">
+        <div class="placeholder-label"></div>
+        <figcaption>Nós dois, em uma época que significou muito para mim.</figcaption>
+      </figure>
 
-            <button class="surprise-btn" onclick="showSurprise()">
-                ✨ Uma Surpresa Especial Para Você ✨
-            </button>
+      <figure class="photo">
+        <img src="img/IMG_1272.jpg" alt="Lembrança 4" onerror="this.remove()">
+        <div class="placeholder-label"></div>
+        <figcaption>Beijo simples, mas, Real</figcaption>
+      </figure>
 
-            <div class="special-message" id="specialMessage">
-                <h3>💖 Do Fundo Do Meu Coração 💖</h3>
-                <p><span class="girlfriend-name"></span>, você é o presente mais lindo que Deus me deu. Cada sorriso seu ilumina meu mundo, cada abraço seu me faz sentir em casa, cada "eu te amo" seu é música para minha alma.</p>
-                <br>
-                <p>Obrigado(a) por ser minha companheira de sonhos, minha parceira de vida, minha melhor amiga e meu grande amor. Neste Dia das Mães, quero que saiba: você é tudo que sempre sonhei e para os nossos flhos, mesmo que sejam gatos  💝</p>
-            </div>
-        </main>
+      <figure class="photo">
+        <img src="img/IMG_1365.jpg" alt="Lembrança 5" onerror="this.remove()">
+        <div class="placeholder-label"></div>
+        <figcaption>Foto que gostaria de ter novamente</figcaption>
+      </figure>
 
-        <section class="photo-gallery">
-            <div class="photo-frame">
-                <img src="img/1.jpg" onerror="this.style.display='none'; this.parentNode.innerHTML='📸<br><small>Foto 1</small>';">
-            </div>
-            <div class="photo-frame">
-                <img src="img/2.jpg" onerror="this.style.display='none'; this.parentNode.innerHTML='💕<br><small>Foto 2</small>';">
-            </div>
-            <div class="photo-frame">
-                <img src="img/3.jpg"onerror="this.style.display='none'; this.parentNode.innerHTML='🌹<br><small>Foto 3</small>';">
-            </div>
-            <div class="photo-frame">
-                <img src="img/4.jpg" onerror="this.style.display='none'; this.parentNode.innerHTML='✨<br><small>Foto 4</small>';">
-            </div>
-        </section>
+      <figure class="photo">
+        <img src="img/IMG_1734.jpg" alt="Lembrança 6" onerror="this.remove()">
+        <div class="placeholder-label"></div>
+        <figcaption>Nossa date legal.</figcaption>
+      </figure>
 
-        <footer class="footer">
-            <p>Criado com todo <span class="heart-beat">❤️</span> do universo</p>
-            <p>Para a <span class="girlfriend-name"></span> mais especial do mundo! 💫</p>
-            <p>Feliz Dia das mães, meu amor! 💑</p>
-        </footer>
+      <figure class="photo">
+        <img src="img/IMG_1848.jpg" alt="Lembrança 7" onerror="this.remove()">
+        <div class="placeholder-label"></div>
+        <figcaption>Noite de Jogos (eu perdi kkkk)</figcaption>
+      </figure>
+
+      <figure class="photo">
+        <img src="img/IMG_2099.jpg" alt="Lembrança 8" onerror="this.remove()">
+        <div class="placeholder-label"></div>
+        <figcaption>Nossos 7 meses juntos</figcaption>
+      </figure>
+
     </div>
+  </div>
+</section>
 
-    <script>
-        // Cursor personalizado
-        let cursor = document.querySelector('.custom-cursor');
-        
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX - 10 + 'px';
-            cursor.style.top = e.clientY - 10 + 'px';
-            
-            // Criar trilha do cursor
-            if (Math.random() > 0.8) {
-                let trail = document.createElement('div');
-                trail.className = 'cursor-trail';
-                trail.style.left = e.clientX - 3 + 'px';
-                trail.style.top = e.clientY - 3 + 'px';
-                document.body.appendChild(trail);
-                
-                setTimeout(() => trail.remove(), 1000);
-            }
-        });
+<!-- ============================================================
+     LINHA DO TEMPO — "Se eu pudesse voltar"
+     [EDITE] datas, títulos e descrições de cada marco.
+     ============================================================ -->
+<section class="timeline-section" id="timeline">
+  <div class="wrap reveal">
+    <p class="kicker">Se eu pudesse voltar</p>
+    <h2 class="section-title">Alguns momentos que carrego comigo</h2>
 
-        // Partículas vermelhas
-        function createParticle() {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.animationDuration = (Math.random() * 6 + 4) + 's';
-            particle.style.animationDelay = Math.random() * 2 + 's';
-            
-            const redColors = [
-                'rgba(255, 0, 64, 0.8)', 
-                'rgba(204, 0, 51, 0.8)', 
-                'rgba(255, 215, 0, 0.6)', 
-                'rgba(255, 255, 255, 0.4)'
-            ];
-            particle.style.background = `radial-gradient(circle, ${redColors[Math.floor(Math.random() * redColors.length)]}, transparent)`;
-            
-            document.querySelector('.particles').appendChild(particle);
-            setTimeout(() => particle.remove(), 10000);
-        }
+    <div class="timeline">
+      <div class="t-item">
+        <p class="t-date">24.01</p>
+        <h3>Pedido de namoro</h3>
+        <p>Foi simples o Pedido, mas eu amei no momento que vi seus olhos brilhando </p>
+      </div>
+      <div class="t-item">
+        <p class="t-date">24.02</p>
+        <h3>1 mes de namoro</h3>
+        <p>Quando levei você para a pizzaria que meu pai trabalha e tivemos uma noite incrivel.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-date">18.01</p>
+        <h3>Meu Aniversario</h3>
+        <p>Você veio para comemorar meu aniversario de 19 anos e eu super amei ter voce comigo <3</p>
+      </div>
+      <div class="t-item">
+        <p class="t-date">03.03</p>
+        <h3>Nosso Filho</h3>
+        <p>A noite que eu Conheci o DEXTER e passamos a noite juntos.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Criar partículas continuamente
-        setInterval(createParticle, 300);
+<!-- ============================================================
+     O QUE EU QUERO DAQUI PARA FRENTE
+     ============================================================ -->
+<section class="future" id="future">
+  <div class="wrap reveal">
+    <p class="kicker">Olhando adiante</p>
+    <h2 class="section-title">O que eu quero daqui para frente</h2>
+    <p class="lead">Eu não quero voltar para o que éramos. Se algum d ia você quiser, eu gostaria de construir algo melhor com você.</p>
+    <div class="points">
+      <div class="point">
+        <h3>Mais diálogo</h3>
+        <p>Conversar antes que as coisas cresçam, em vez de deixar acumular.</p>
+      </div>
+      <div class="point">
+        <h3>Mais maturidade</h3>
+        <p>Assumir responsabilidade pelas minhas atitudes, sem esperar que você adivinhe.</p>
+      </div>
+      <div class="point">
+        <h3>Mais cuidado um com o outro</h3>
+        <p>Prestar atenção no que realmente importa para você, todos os dias.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Função principal da surpresa
-        function showSurprise() {
-            const message = document.getElementById('specialMessage');
-            message.classList.add('show');
-            
-            // Explosão de corações vermelhos
-            createHeartExplosion();
-            
-            // NOVA FUNÇÃO: Animação épica "TE AMO"
-            createTeAmoAnimation();
-            
-            // Vibração
-            if (navigator.vibrate) {
-                navigator.vibrate([200, 100, 200, 100, 300]);
-            }
-            
-            // Mudança temporária da cor de fundo
-            document.body.style.background = 'linear-gradient(135deg, #ff0040, #990026, #000000, #ff1744)';
-            document.body.style.backgroundSize = '400% 400%';
-            document.body.style.animation = 'gradient-shift 2s ease infinite';
-            
-            setTimeout(() => {
-                document.body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a0a0a 100%)';
-                document.body.style.animation = '';
-            }, 4000);
-            
-            // Criar mais partículas especiais
-            for (let i = 0; i < 50; i++) {
-                setTimeout(() => createParticle(), i * 50);
-            }
-        }
+<!-- ============================================================
+     SEÇÃO FINAL
+     Troque "foto-final.jpg" por uma foto de vocês dois (mesma pasta).
+     ============================================================ -->
+<section class="finale" id="finale">
+  <div class="hearts-burst" id="heartsBurst" aria-hidden="true"></div>
+  <div class="finale-inner reveal">
+    <h2>Camila, eu ainda escolheria você.</h2>
+    <p class="sub">Mas dessa vez, eu também quero respeitar a sua escolha.</p>
+    <div class="finale-actions">
+      <button class="btn" id="yesBtn">Eu também sinto isso ❤️</button>
+      <button class="btn ghost" id="noBtn">Preciso de um tempo</button>
+    </div>
+    <p class="response" id="finaleResponse"></p>
+  </div>
+</section>
 
-        // NOVA FUNÇÃO: Animação épica "TE AMO"
-        function createTeAmoAnimation() {
-            // Criar múltiplas animações "TE AMO"
-            const teAmoTexts = [
-                'TE AMO ❤️',
-                '💖 TE AMO MUITO 💖',
-                'EU TE AMO!',
-                '❤️ MEU AMOR ❤️',
-                'TE AMO PARA SEMPRE!',
-                '💕 VOCÊ É TUDO 💕',
-                'MEU CORAÇÃO É SEU!',
-                '🥰 TE AMO DEMAIS 🥰'
-            ];
-            
-            // Animação central principal
-            const mainTeAmo = document.createElement('div');
-            mainTeAmo.innerHTML = 'TE AMO ❤️';
-            mainTeAmo.style.cssText = `
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                font-size: 4rem;
-                font-weight: bold;
-                background: linear-gradient(45deg, #ff0040, #ffd700, #ff0040);
-                background-size: 200% 200%;
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-                z-index: 9999;
-                pointer-events: none;
-                animation: te-amo-main 4s ease-out forwards;
-                text-shadow: 0 0 30px rgba(255, 0, 64, 0.8);
-                filter: drop-shadow(0 0 20px rgba(255, 0, 64, 1));
-            `;
-            document.body.appendChild(mainTeAmo);
-            setTimeout(() => mainTeAmo.remove(), 4000);
+<footer>Feito com cuidado, para Camila.</footer>
 
-            // Múltiplos "TE AMO" flutuantes
-            for (let i = 0; i < 8; i++) {
-                setTimeout(() => {
-                    const teAmo = document.createElement('div');
-                    const randomText = teAmoTexts[Math.floor(Math.random() * teAmoTexts.length)];
-                    teAmo.innerHTML = randomText;
-                    
-                    const startX = Math.random() * window.innerWidth;
-                    const startY = Math.random() * window.innerHeight;
-                    
-                    teAmo.style.cssText = `
-                        position: fixed;
-                        left: ${startX}px;
-                        top: ${startY}px;
-                        font-size: ${Math.random() * 2 + 1.5}rem;
-                        font-weight: bold;
-                        color: ${Math.random() > 0.5 ? '#ff0040' : '#ffd700'};
-                        z-index: 9998;
-                        pointer-events: none;
-                        animation: te-amo-float 3s ease-out forwards;
-                        text-shadow: 0 0 15px rgba(255, 0, 64, 0.8);
-                        filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
-                    `;
-                    document.body.appendChild(teAmo);
-                    setTimeout(() => teAmo.remove(), 3000);
-                }, i * 200);
-            }
+<script>
+// -------- partículas discretas de corações --------
+(function(){
+  const container = document.getElementById('particles');
+  const symbols = ['♥','♡'];
+  const count = window.innerWidth < 600 ? 10 : 18;
+  for(let i=0;i<count;i++){
+    const s = document.createElement('span');
+    s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.fontSize = (10 + Math.random()*10) + 'px';
+    s.style.animationDuration = (14 + Math.random()*12) + 's';
+    s.style.animationDelay = (Math.random()*16) + 's';
+    container.appendChild(s);
+  }
+})();
 
-            // Chuva de "TE AMO" pequenos
-            for (let i = 0; i < 15; i++) {
-                setTimeout(() => {
-                    const miniTeAmo = document.createElement('div');
-                    miniTeAmo.innerHTML = '💖 TE AMO';
-                    miniTeAmo.style.cssText = `
-                        position: fixed;
-                        left: ${Math.random() * 100}%;
-                        top: -50px;
-                        font-size: 1.2rem;
-                        color: #ff0040;
-                        z-index: 9997;
-                        pointer-events: none;
-                        animation: te-amo-rain ${Math.random() * 3 + 2}s linear forwards;
-                        text-shadow: 0 0 10px rgba(255, 0, 64, 0.6);
-                    `;
-                    document.body.appendChild(miniTeAmo);
-                    setTimeout(() => miniTeAmo.remove(), 5000);
-                }, i * 150);
-            }
+// -------- reveal on scroll --------
+(function(){
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(el=>io.observe(el));
+})();
 
-            // Efeito de pulso na tela
-            const pulseOverlay = document.createElement('div');
-            pulseOverlay.style.cssText = `
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: radial-gradient(circle, rgba(255, 0, 64, 0.1), transparent);
-                z-index: 9996;
-                pointer-events: none;
-                animation: love-pulse 2s ease-in-out;
-            `;
-            document.body.appendChild(pulseOverlay);
-            setTimeout(() => pulseOverlay.remove(), 2000);
-        }
+// -------- música de fundo --------
+const bgMusic = document.getElementById('bgMusic');
+const musicToggle = document.getElementById('musicToggle');
+const musicIcon = document.getElementById('musicIcon');
 
-        // Explosão de corações vermelhos
-        function createHeartExplosion() {
-            const hearts = ['❤️', '💖', '💕', '💗', '💓', '💝', '♥️', '💘'];
-            
-            for (let i = 0; i < 30; i++) {
-                setTimeout(() => {
-                    const heart = document.createElement('div');
-                    heart.className = 'heart-explosion';
-                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
-                    heart.style.left = Math.random() * window.innerWidth + 'px';
-                    heart.style.top = Math.random() * window.innerHeight + 'px';
-                    heart.style.color = Math.random() > 0.5 ? '#ff0040' : '#ffd700';
-                    document.body.appendChild(heart);
-                    
-                    setTimeout(() => heart.remove(), 2000);
-                }, i * 100);
-            }
-        }
+function playMusic(){
+  bgMusic.volume = 0.55;
+  bgMusic.play().then(()=>{
+    musicToggle.classList.add('playing');
+    musicIcon.textContent = '♪';
+  }).catch(()=>{
+    // navegador bloqueou o autoplay; ela pode tocar manualmente no botão
+  });
+}
 
-        // Easter egg: triplo clique
-        let clickCount = 0;
-        let clickTimer;
-        
-        document.addEventListener('click', (e) => {
-            clickCount++;
-            clearTimeout(clickTimer);
-            
-            if (clickCount === 3) {
-                // Ativação do modo ultra dark
-                document.body.style.filter = 'hue-rotate(30deg) saturate(1.8) brightness(1.2)';
-                createHeartExplosion();
-                
-                // Criar texto flutuante
-                const text = document.createElement('div');
-                text.innerHTML = '🔥 MODO DARK ULTRA ATIVADO! 🔥';
-                text.style.cssText = `
-                    position: fixed;
-                    top: 50%;
-                    left: 50%;
-                    transform: translate(-50%, -50%);
-                    font-size: 3rem;
-                    font-weight: bold;
-                    background: linear-gradient(45deg, #ff0040, #ffd700);
-                    -webkit-background-clip: text;
-                    -webkit-text-fill-color: transparent;
-                    background-clip: text;
-                    z-index: 9999;
-                    pointer-events: none;
-                    animation: ultra-text 3s ease-out forwards;
-                    text-shadow: 0 0 20px rgba(255, 0, 64, 0.8);
-                `;
-                document.body.appendChild(text);
-                
-                setTimeout(() => {
-                    text.remove();
-                    document.body.style.filter = '';
-                }, 3000);
-                
-                clickCount = 0;
-            } else {
-                clickTimer = setTimeout(() => {
-                    clickCount = 0;
-                }, 1000);
-            }
-            
-            // Efeito de clique vermelho
-            const ripple = document.createElement('div');
-            ripple.style.cssText = `
-                position: fixed;
-                left: ${e.clientX - 25}px;
-                top: ${e.clientY - 25}px;
-                width: 50px;
-                height: 50px;
-                border: 2px solid #ff0040;
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 9999;
-                animation: ripple-effect 0.8s ease-out forwards;
-                box-shadow: 0 0 20px rgba(255, 0, 64, 0.6);
-            `;
-            document.body.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 800);
-        });
+musicToggle.addEventListener('click', ()=>{
+  if(bgMusic.paused){
+    playMusic();
+  } else {
+    bgMusic.pause();
+    musicToggle.classList.remove('playing');
+  }
+});
 
-        // Efeito parallax 3D no mouse
-        document.addEventListener('mousemove', (e) => {
-            const cards = document.querySelectorAll('.love-card, .photo-frame');
-            const mouseX = e.clientX / window.innerWidth;
-            const mouseY = e.clientY / window.innerHeight;
-            
-            cards.forEach((card, index) => {
-                const speed = (index + 1) * 0.02;
-                const x = (mouseX - 0.5) * 15 * speed;
-                const y = (mouseY - 0.5) * 15 * speed;
-                
-                card.style.transform += ` translate3d(${x}px, ${y}px, 0)`;
-            });
-        });
+// -------- hero CTA leva suavemente à próxima seção e liga a música --------
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  document.getElementById('letter').scrollIntoView({ behavior: 'smooth' });
+  playMusic();
+});
 
-        // Efeito de scroll suave
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.3;
-            
-            document.querySelector('.wave-bg').style.transform = `translateY(${rate}px) scale(1.1)`;
-            
-            // Parallax das partículas
-            const particles = document.querySelectorAll('.particle');
-            particles.forEach((particle, index) => {
-                const speed = (index % 3 + 1) * 0.1;
-                particle.style.transform += ` translateY(${scrolled * speed}px)`;
-            });
-        });
+// -------- respostas da seção final --------
+const finaleResponse = document.getElementById('finaleResponse');
+const heartsBurst = document.getElementById('heartsBurst');
 
-        // Sistema de notificações românticas dark
-        const romanticMessages = [
-            "💖 Você é meu mundo inteiro!",
-            "🌹 Cada dia com você é especial!",
-            "💎 Você é meu tesouro mais precioso!",
-            "✨ Meu coração bate só por você!",
-            "🥰 Te amo mais a cada segundo!",
-            "💕 Você é minha felicidade!",
-            "🌟 Minha estrela mais brilhante!",
-            "💘 Amor da minha vida toda!"
-        ];
+function burstHearts(){
+  for(let i=0;i<16;i++){
+    const s = document.createElement('span');
+    s.textContent = '♥';
+    s.style.left = (10 + Math.random()*80) + '%';
+    s.style.color = i % 2 === 0 ? '#e7c3bd' : '#c98a86';
+    s.style.fontSize = (16 + Math.random()*18) + 'px';
+    s.style.animationDelay = (Math.random()*.6) + 's';
+    heartsBurst.appendChild(s);
+    setTimeout(()=>s.remove(), 3200);
+  }
+}
 
-        function showNotification() {
-            const notification = document.createElement('div');
-            const message = romanticMessages[Math.floor(Math.random() * romanticMessages.length)];
-            
-            notification.innerHTML = message;
-            notification.style.cssText = `
-                position: fixed;
-                top: 20px;
-                right: 20px;
-                background: linear-gradient(45deg, #ff0040, #990026);
-                color: white;
-                padding: 15px 25px;
-                border-radius: 25px;
-                font-weight: 600;
-                z-index: 9999;
-                box-shadow: 0 10px 30px rgba(255, 0, 64, 0.4);
-                animation: notification-slide 4s ease-in-out forwards;
-                backdrop-filter: blur(10px);
-                border: 1px solid rgba(255, 0, 64, 0.3);
-            `;
-            
-            document.body.appendChild(notification);
-            setTimeout(() => notification.remove(), 4000);
-        }
+document.getElementById('yesBtn').addEventListener('click', ()=>{
+  burstHearts();
+  // [EDITE] Troque a frase abaixo se preferir outra. Duas opções:
+  // Mais suave (atual): convida sem cobrar um prazo.
+  // finaleResponse.textContent = 'Se quiser, me chama. Eu vou estar esperando, sem pressa.';
+  // Mais direta (a que você sugeriu originalmente):
+  // finaleResponse.textContent = 'Me liga quando quiser. Vamos ser felizes juntos.';
+  finaleResponse.textContent = 'Então talvez nossa história ainda não tenha terminado. Se quiser, me chama — eu vou estar esperando.';
+  finaleResponse.classList.add('show');
+});
 
-        // Mostrar notificações aleatórias
-        setInterval(showNotification, 18000);
+document.getElementById('noBtn').addEventListener('click', ()=>{
+  finaleResponse.textContent = 'Tudo bem. Eu vou esperar, sem pressa e sem cobrança.';
+  finaleResponse.classList.add('show');
+});
+</script>
 
-        // Sistema de música ambiente visual (dark theme)
-        function createSoundWave() {
-            const wave = document.createElement('div');
-            wave.style.cssText = `
-                position: fixed;
-                bottom: 20px;
-                left: 20px;
-                width: 4px;
-                height: ${Math.random() * 50 + 10}px;
-                background: linear-gradient(to top, #ff0040, #ffd700);
-                border-radius: 2px;
-                animation: sound-wave 0.5s ease-in-out infinite alternate;
-                margin-right: 2px;
-                box-shadow: 0 0 10px rgba(255, 0, 64, 0.5);
-            `;
-            
-            const container = document.querySelector('.sound-visualizer') || createSoundContainer();
-            container.appendChild(wave);
-            
-            setTimeout(() => wave.remove(), 1000);
-        }
-
-        function createSoundContainer() {
-            const container = document.createElement('div');
-            container.className = 'sound-visualizer';
-            container.style.cssText = `
-                position: fixed;
-                bottom: 20px;
-                left: 20px;
-                display: flex;
-                align-items: end;
-                z-index: 1000;
-                gap: 2px;
-            `;
-            document.body.appendChild(container);
-            return container;
-        }
-
-        // Ativar visualizador de som
-        setInterval(createSoundWave, 150);
-
-        // Sistema de conquistas (easter eggs)
-        let achievements = {
-            firstClick: false,
-            tripleClick: false,
-            longHover: false,
-            allPhotosHovered: false
-        };
-
-        // Detectar hover longo
-        let hoverTimer;
-        document.querySelector('.love-card').addEventListener('mouseenter', () => {
-            hoverTimer = setTimeout(() => {
-                if (!achievements.longHover) {
-                    achievements.longHover = true;
-                    showAchievement('🏆 Romântico Contemplador!', 'Você admirou a carta por 3 segundos');
-                }
-            }, 3000);
-        });
-
-        document.querySelector('.love-card').addEventListener('mouseleave', () => {
-            clearTimeout(hoverTimer);
-        });
-
-        // Detectar todas as fotos visitadas
-        let hoveredPhotos = new Set();
-        document.querySelectorAll('.photo-frame').forEach((frame, index) => {
-            frame.addEventListener('mouseenter', () => {
-                hoveredPhotos.add(index);
-                if (hoveredPhotos.size === 6 && !achievements.allPhotosHovered) {
-                    achievements.allPhotosHovered = true;
-                    showAchievement('📸 Guardião de Memórias!', 'Você visitou todas as nossas lembranças especiais');
-                }
-            });
-        });
-
-        function showAchievement(title, description) {
-            const achievement = document.createElement('div');
-            achievement.innerHTML = `
-                <div style="font-size: 1.5rem; margin-bottom: 5px;">${title}</div>
-                <div style="font-size: 0.9rem; opacity: 0.8;">${description}</div>
-            `;
-            achievement.style.cssText = `
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                background: linear-gradient(45deg, #ff0040, #990026);
-                color: white;
-                padding: 20px 30px;
-                border-radius: 15px;
-                text-align: center;
-                z-index: 9999;
-                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-                animation: achievement-popup 3s ease-in-out forwards;
-                backdrop-filter: blur(10px);
-                border: 2px solid rgba(255, 0, 64, 0.3);
-            `;
-            
-            document.body.appendChild(achievement);
-            setTimeout(() => achievement.remove(), 3000);
-        }
-
-        // Observador de interseção para animações
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-in');
-                }
-            });
-        }, observerOptions);
-
-        // Inicialização quando a página carrega
-        document.addEventListener('DOMContentLoaded', () => {
-            // Observar elementos para animação
-            const elements = document.querySelectorAll('.photo-frame, .special-message');
-            elements.forEach(el => observer.observe(el));
-            
-            // Criar partículas iniciais
-            for (let i = 0; i < 15; i++) {
-                setTimeout(() => createParticle(), i * 300);
-            }
-            
-            // Primeira notificação
-            setTimeout(showNotification, 5000);
-            
-            // Efeito de entrada suave
-            document.body.style.opacity = '0';
-            setTimeout(() => {
-                document.body.style.transition = 'opacity 1s ease';
-                document.body.style.opacity = '1';
-            }, 100);
-        });
-
-        // Adicionar CSS para animações extras
-        const extraStyles = document.createElement('style');
-        extraStyles.textContent = `
-            @keyframes ultra-text {
-                0% { 
-                    opacity: 0; 
-                    transform: translate(-50%, -50%) scale(0) rotate(0deg); 
-                }
-                50% { 
-                    opacity: 1; 
-                    transform: translate(-50%, -50%) scale(1.2) rotate(180deg); 
-                }
-                100% { 
-                    opacity: 0; 
-                    transform: translate(-50%, -50%) scale(0) rotate(360deg); 
-                }
-            }
-            
-            @keyframes ripple-effect {
-                0% { 
-                    transform: scale(0); 
-                    opacity: 1; 
-                }
-                100% { 
-                    transform: scale(4); 
-                    opacity: 0; 
-                }
-            }
-            
-            @keyframes notification-slide {
-                0% { 
-                    transform: translateX(100%); 
-                    opacity: 0; 
-                }
-                10%, 90% { 
-                    transform: translateX(0); 
-                    opacity: 1; 
-                }
-                100% { 
-                    transform: translateX(100%); 
-                    opacity: 0; 
-                }
-            }
-            
-            @keyframes sound-wave {
-                0% { height: 10px; }
-                100% { height: 50px; }
-            }
-            
-            @keyframes te-amo-main {
-                0% { 
-                    opacity: 0; 
-                    transform: translate(-50%, -50%) scale(0) rotate(0deg); 
-                    background-position: 0% 50%;
-                }
-                20% { 
-                    opacity: 1; 
-                    transform: translate(-50%, -50%) scale(1.5) rotate(5deg); 
-                    background-position: 100% 50%;
-                }
-                40% { 
-                    transform: translate(-50%, -50%) scale(1.2) rotate(-3deg); 
-                    background-position: 0% 50%;
-                }
-                60% { 
-                    transform: translate(-50%, -50%) scale(1.3) rotate(2deg); 
-                    background-position: 100% 50%;
-                }
-                80% { 
-                    transform: translate(-50%, -50%) scale(1.1) rotate(0deg); 
-                    background-position: 0% 50%;
-                }
-                100% { 
-                    opacity: 0; 
-                    transform: translate(-50%, -50%) scale(0.5) rotate(0deg); 
-                    background-position: 100% 50%;
-                }
-            }
-            
-            @keyframes te-amo-float {
-                0% { 
-                    opacity: 0; 
-                    transform: scale(0) rotate(0deg); 
-                }
-                20% { 
-                    opacity: 1; 
-                    transform: scale(1.2) rotate(10deg); 
-                }
-                50% { 
-                    opacity: 1; 
-                    transform: scale(1) rotate(-5deg) translateY(-20px); 
-                }
-                80% { 
-                    opacity: 1; 
-                    transform: scale(1.1) rotate(5deg) translateY(-40px); 
-                }
-                100% { 
-                    opacity: 0; 
-                    transform: scale(0.5) rotate(0deg) translateY(-60px); 
-                }
-            }
-            
-            @keyframes te-amo-rain {
-                0% { 
-                    opacity: 0; 
-                    transform: translateY(-50px) rotate(0deg) scale(0.8); 
-                }
-                10% { 
-                    opacity: 1; 
-                    transform: translateY(0px) rotate(10deg) scale(1); 
-                }
-                90% { 
-                    opacity: 1; 
-                    transform: translateY(calc(100vh - 100px)) rotate(-10deg) scale(0.9); 
-                }
-                100% { 
-                    opacity: 0; 
-                    transform: translateY(100vh) rotate(0deg) scale(0.5); 
-                }
-            }
-            
-            @keyframes love-pulse {
-                0% { 
-                    opacity: 0; 
-                    transform: scale(0.8); 
-                }
-                50% { 
-                    opacity: 1; 
-                    transform: scale(1.2); 
-                }
-                100% { 
-                    opacity: 0; 
-                    transform: scale(1.5); 
-                }
-            }
-            
-            .animate-in {
-                animation: slideUp 0.8s ease-out forwards;
-            }
-        `;
-        document.head.appendChild(extraStyles);
-
-        console.log('💖 Site de Amor carregado com sucesso! Feliz Dia dos Namorados! ✨');
-    </script>
 </body>
 </html>
